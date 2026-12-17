@@ -1,0 +1,32 @@
+{
+  "name": "Vikas Kumar | Trader & Market Analyst",
+  "short_name": "Vikas Kumar",
+  "description": "Markets Move. Discipline Wins. Personal portfolio of Vikas Kumar — Independent Trader & Market Analyst.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090D0C",
+  "theme_color": "#090D0C",
+  "categories": ["finance", "business"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -56,6 +56,8 @@ html.light {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
     transition: background-color 220ms ease, color 220ms ease;
   }
 

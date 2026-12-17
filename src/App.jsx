@@ -2,7 +2,9 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './hooks/useTheme';
 import { ScrollProgress } from './components/common/ScrollProgress';
+import { InstallPrompt } from './components/common/InstallPrompt';
 import { Navbar } from './components/layout/Navbar';
+import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { Footer } from './components/layout/Footer';
 import { Home } from './pages/Home';
 import { Article } from './pages/Article';
@@ -15,7 +17,7 @@ export default function App() {
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
-          <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+          <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] pb-16 md:pb-0">
             <ScrollProgress />
             <Navbar />
             <div className="flex-1">
@@ -28,6 +30,8 @@ export default function App() {
               </Routes>
             </div>
             <Footer />
+            <InstallPrompt />
+            <MobileBottomNav />
           </div>
         </BrowserRouter>
       </MotionConfig>

@@ -23,6 +23,10 @@ export function ThemeProvider({ children }) {
     const root = document.documentElement;
     root.classList.remove('dark', 'light');
     root.classList.add(theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#090D0C' : '#F6F7F4');
+    }
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {

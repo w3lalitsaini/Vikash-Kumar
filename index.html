@@ -2,18 +2,25 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Juggo | Trader &amp; Financial Market Analyst</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Vikas Kumar | Trader &amp; Financial Market Analyst</title>
     <meta
       name="description"
-      content="Explore Juggo's trading journey, market insights, analytical approach, and professional portfolio."
+      content="Explore Vikas Kumar's trading journey, market insights, analytical approach, and professional portfolio."
     />
-    <meta property="og:title" content="Juggo | Trader &amp; Financial Market Analyst" />
+    <meta property="og:title" content="Vikas Kumar | Trader &amp; Financial Market Analyst" />
     <meta
       property="og:description"
       content="Markets Move. Discipline Wins. Exploring financial markets through disciplined strategies, technical analysis, and continuous learning."
     />
     <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#090D0C" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Vikas Kumar" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,6 +35,8 @@
           var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           document.documentElement.classList.remove('dark', 'light');
           document.documentElement.classList.add(theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#090D0C' : '#F6F7F4');
         } catch (e) {}
       })();
     </script>
