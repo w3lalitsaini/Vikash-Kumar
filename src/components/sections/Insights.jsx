@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, BookOpen, Clock, Search, X } from 'lucide-react';
+import { ArrowUpRight, Clock, Search, X } from 'lucide-react';
 import { insightsConfig } from '../../config/insights';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
@@ -28,19 +28,13 @@ export function Insights() {
   return (
     <section
       id="insights"
-      className="py-20 sm:py-28 bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)]"
+      className="py-18 sm:py-26 bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Market Journal"
           title="Thoughts on the Markets."
-          description="Notes on risk management, market structure, price action, and behavioral discipline."
-          rightSlot={
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono-tabular text-[var(--text-secondary)]">
-              <BookOpen className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span>{insightsConfig.sampleBadge}</span>
-            </span>
-          }
+          description="Editorial notes on risk management, market structure, price action, and trading discipline."
         />
 
         {/* Filter & Search Bar */}
@@ -84,7 +78,7 @@ export function Insights() {
         {filteredArticles.length === 0 ? (
           <div className="p-10 rounded-2xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-center">
             <p className="text-sm text-[var(--text-secondary)]">
-              No sample articles match your current filter.
+              No notes match your current filter.
             </p>
           </div>
         ) : (
@@ -93,16 +87,11 @@ export function Insights() {
               <Reveal key={article.slug} delay={idx * 0.04}>
                 <article className="group h-full flex flex-col justify-between p-6 rounded-2xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors">
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[var(--accent)]">
-                        {article.category}
-                      </span>
-                      <span className="text-[11px] font-mono-tabular px-2 py-0.5 rounded bg-[var(--bg-surface)] text-[var(--text-secondary)]">
-                        Sample
-                      </span>
-                    </div>
+                    <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[var(--accent)]">
+                      {article.category}
+                    </span>
 
-                    <h3 className="text-lg font-semibold text-[var(--text-primary)] leading-snug mb-2.5 group-hover:text-[var(--accent)] transition-colors">
+                    <h3 className="mt-2.5 text-lg font-semibold text-[var(--text-primary)] leading-snug mb-2.5 group-hover:text-[var(--accent)] transition-colors">
                       {article.title}
                     </h3>
 
@@ -112,14 +101,10 @@ export function Insights() {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)] font-mono-tabular">
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" />
-                        {article.readingTime}
-                      </span>
-                      <span>·</span>
-                      <span>{article.date}</span>
-                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] font-mono-tabular">
+                      <Clock className="w-3.5 h-3.5" />
+                      {article.readingTime}
+                    </span>
 
                     <div className="flex items-center gap-2">
                       <button
@@ -127,7 +112,7 @@ export function Insights() {
                         onClick={() => setActiveArticle(article)}
                         className="text-xs font-medium text-[var(--accent)] hover:underline cursor-pointer"
                       >
-                        Quick Read
+                        Read
                       </button>
                       <Link
                         to={`/insights/${article.slug}`}
@@ -169,7 +154,7 @@ export function Insights() {
               <div className="flex items-start justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
                 <div>
                   <span className="text-xs font-mono-tabular uppercase tracking-wider text-[var(--accent)]">
-                    {activeArticle.category} · {insightsConfig.sampleBadge}
+                    {activeArticle.category}
                   </span>
                   <h3
                     id="modal-article-title"
@@ -202,7 +187,7 @@ export function Insights() {
                   to={`/insights/${activeArticle.slug}`}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent)] hover:underline"
                 >
-                  <span>Open standalone article page</span>
+                  <span>Open standalone page</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
                 <button

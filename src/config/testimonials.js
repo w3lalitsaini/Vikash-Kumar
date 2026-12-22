@@ -4,7 +4,7 @@
  * When `enabled: true`, entries marked `isPlaceholder: true` are clearly labeled as placeholders.
  */
 export const testimonialsConfig = {
-  enabled: true,
+  enabled: false,
   isPlaceholderMode: true,
   placeholderNotice:
     'Placeholder slots reserved for genuine peer or colleague feedback. No fabricated endorsements are published.',

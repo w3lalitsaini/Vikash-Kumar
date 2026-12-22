@@ -1,6 +1,6 @@
 export const marketsConfig = {
   sectionNote:
-    'The categories below represent financial market interests and analytical focus areas.',
+    'Financial market interests and analytical focus areas.',
   items: [
     {
       id: 'indian-equities',

@@ -268,7 +268,7 @@ export function Contact() {
                     </>
                   ) : (
                     <>
-                      <span>Validate &amp; Preview</span>
+                      <span>Send Message</span>
                       <Send className="w-4 h-4" />
                     </>
                   )}
